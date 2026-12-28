@@ -143,6 +143,7 @@ hedged; a single percentage of humanity; or a comparison of scores across quadra
 | [`examples/certificate.jsonld`](examples/certificate.jsonld) | A complete sample JSON-LD credential |
 | [`examples/verify-offline.md`](examples/verify-offline.md) | Step-by-step offline verification |
 | [`examples/quadrants-light.svg`](examples/quadrants-light.svg) · [`dark`](examples/quadrants-dark.svg) | The quadrant plane, and [the script that draws it](examples/make-quadrants.py) |
+| [`annexes/filing-usco-kdp.md`](annexes/filing-usco-kdp.md) | Informative annex: using a certificate to fill in a USCO application or a KDP AI disclosure |
 | [`legacy/SPEC-v1.0.md`](legacy/SPEC-v1.0.md) | v1.0, superseded, kept for certificates issued under it |
 
 ## What this repository does NOT contain
