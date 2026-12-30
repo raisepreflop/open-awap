@@ -264,8 +264,11 @@ La entrada es el recuento que sale de la lista de atribuciones:
 {
   "entry_point": "premise",
   "bible": {
-    "premise": [{"author": 4, "ai": 0, "untraced": 0}],
-    "characters": [], "plot": [], "scenes": [], "voice": []
+    "premise": [{"author": 10, "ai": 0, "untraced": 0}],
+    "characters": [{"author": 10, "ai": 0, "untraced": 0}],
+    "plot": [{"author": 10, "ai": 0, "untraced": 0}],
+    "scenes": [{"author": 9, "ai": 1, "untraced": 0}],
+    "voice": [{"author": 10, "ai": 0, "untraced": 0}]
   },
   "direction": {
     "decisions": {"author": 19, "ai": 1, "untraced": 0},
