@@ -1,90 +1,55 @@
 {
   "record": {
-    "spec": "awap-3.0-draft.1",
+    "spec": "awap-3.0-draft.2",
     "id": "example-bible-0001",
     "type": "bible",
     "version": 1,
     "previous": null,
     "title": "The Glass Orchard (story bible)",
-    "file_hash": "sha256:52a7d94767c23fa6e957970716b6424e41ab7ddbd92117ca630ff7f1cce937ef",
-    "record_started": "2026-10-01T09:00:00Z",
+    "file_hash": "sha256:8222e999e84f45b644cbe9f3e7d364b3a701dcfa1aeecd9f78778475dd9804c7",
+    "mode": "audit",
     "entry_point": "premise",
-    "sealed_at": "2026-11-02T18:30:00Z",
     "credits": [
       {
         "name": "Ada Example",
-        "moments": [
-          "conception",
-          "direction"
-        ],
-        "role": "author"
+        "part": "bible"
       }
     ],
     "tools": [
       {
         "name": "example-model",
-        "moments": [
-          "conception",
-          "direction"
-        ],
-        "use": "proposed fields of some cards"
+        "use": "questions and proposals"
       }
     ],
-    "scores": {
-      "conception": {
-        "status": "scored",
-        "label": "observed",
-        "score": {
-          "min": 96,
-          "max": 96
-        },
-        "ai": {
-          "min": 4,
-          "max": 4
-        },
-        "declared_figure": null,
-        "observed_percent": 100,
-        "discarded": 14,
-        "method": "awap3-1",
-        "units": {
-          "cards": 12,
-          "all_author": 11,
-          "all_ai": 0,
-          "mixed": 1,
-          "with_unrecorded": 0
-        }
+    "evidence": [
+      {
+        "hash": "sha256:cd2faca8d1c97ba827d8bd8875884a2f05fde9fe83654612d1ab3e08a2d294f2",
+        "kind": "chat_export",
+        "grade": "B",
+        "from": "2026-03-02",
+        "to": "2026-05-30"
       },
-      "direction": {
-        "status": "scored",
-        "label": "observed",
-        "score": {
-          "min": 92,
-          "max": 93
-        },
-        "ai": {
-          "min": 7,
-          "max": 8
-        },
-        "declared_figure": null,
-        "observed_percent": 100,
-        "discarded": 21,
-        "method": "awap3-1",
-        "units": {
-          "cards": 40,
-          "all_author": 30,
-          "all_ai": 0,
-          "mixed": 8,
-          "with_unrecorded": 2
-        }
+      {
+        "hash": "sha256:c5c8fcbf6d9460bd16fa15b0ebb1b3abf10143438999447857efd7017071534d",
+        "kind": "bible_versions",
+        "grade": "C",
+        "from": "2026-04-11",
+        "to": "2026-05-30"
       }
-    },
+    ],
+    "attributions_hash": "sha256:759f1a48abe816a4bd3e966308219ff3cbac00385d3ecfaac372522d30506193",
+    "analyser": "example-analyser 0.1",
     "similarity_method": null,
+    "result": {
+      "bible": 98,
+      "has_version": "3.0-draft.2"
+    },
     "first_generation": null,
     "link": null,
-    "log_hash": "sha256:8a08007fd09af82c97002dae5f06f21e223b33543cfbe23fb9b848085e3dfa09",
-    "nonce": "676b8bb84ce7267dd520deca4811c8f1"
+    "sealed_at": "2026-05-31T18:30:00Z",
+    "nonce": "42be35faafde70706f8b3f494843fe71"
   },
-  "record_hash": "sha256:9cb2ced2ee1f55c7563ed63062c0c995185c09aede3e1a791173bab88c2043b3",
+  "record_hash": "sha256:520a2e081c2316305f5032b9aa7ff58f6fc7c4a8c461a77e9e1ca95b024d7fec",
   "state": [
     "provisional"
   ],

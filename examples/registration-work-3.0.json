@@ -1,68 +1,71 @@
 {
   "record": {
-    "spec": "awap-3.0-draft.1",
+    "spec": "awap-3.0-draft.2",
     "id": "example-work-0001",
     "type": "work",
     "version": 1,
     "previous": null,
     "title": "The Glass Orchard",
-    "file_hash": "sha256:afe563188271fea1993734d805b7edf3a818a06abb2945ae41b55f348476184e",
-    "record_started": "2026-10-01T09:00:00Z",
+    "file_hash": "sha256:ac8577fa9c4d688f2ddc998984a15e6f723a5828b35abe9aeacfcef768625034",
+    "mode": "audit",
     "entry_point": "premise",
-    "sealed_at": "2026-12-20T17:05:00Z",
     "credits": [
       {
         "name": "Ada Example",
-        "moments": [
-          "writing"
-        ],
-        "role": "author"
+        "part": "bible, direction and rewriting"
       }
     ],
     "tools": [
       {
         "name": "example-model",
-        "moments": [
-          "writing"
-        ],
-        "use": "drafted some scenes, partly rewritten by the author"
+        "use": "drafted most of the prose"
       }
     ],
-    "scores": {
-      "writing": {
-        "status": "scored",
-        "label": "reconstructed",
-        "score": {
-          "min": 69,
-          "max": 69
-        },
-        "ai": {
-          "min": 31,
-          "max": 31
-        },
-        "declared_figure": null,
-        "observed_percent": 100,
-        "discarded": 112,
-        "method": "awap3-1",
-        "units": {
-          "words": 100000,
-          "author": 69000,
-          "ai": 31000,
-          "unrecorded": 0,
-          "declared": 0
-        }
+    "evidence": [
+      {
+        "hash": "sha256:4c1c5119eb0f6e8544eb9a65505147faffde81ad88ce6aca01caa86d9ddd816d",
+        "kind": "chat_export",
+        "grade": "B",
+        "from": "2026-03-02",
+        "to": "2026-11-28"
+      },
+      {
+        "hash": "sha256:c5c8fcbf6d9460bd16fa15b0ebb1b3abf10143438999447857efd7017071534d",
+        "kind": "bible_versions",
+        "grade": "C",
+        "from": "2026-04-11",
+        "to": "2026-05-30"
+      },
+      {
+        "hash": "sha256:d1829078fe03f2ec5f692c7a217859409b6822240625c10282bb022888657148",
+        "kind": "manuscript_versions",
+        "grade": "C",
+        "from": "2026-06-08",
+        "to": "2026-12-02"
       }
-    },
+    ],
+    "attributions_hash": "sha256:2ef873f6828ff0a10aa4c8298b02cbfffdc3ce6167fc0a4f6871b2da283fb90e",
+    "analyser": "example-analyser 0.1",
     "similarity_method": "lcs-word-1",
-    "first_generation": "2026-11-05T10:12:00Z",
-    "link": {
-      "relation": "derives_from",
-      "record_hash": "sha256:9cb2ced2ee1f55c7563ed63062c0c995185c09aede3e1a791173bab88c2043b3"
+    "result": {
+      "has": 79,
+      "band": "70-79",
+      "blocks": {
+        "bible": 98,
+        "direction": 84,
+        "prose": 22
+      },
+      "coverage": 100,
+      "quadrant": "Q1",
+      "excluded": [],
+      "has_version": "3.0-draft.2"
     },
-    "log_hash": "sha256:99d5cda214b02c8a0cfc32c96ae58f42ca72f12f1f4bc00a403d492fec06fdcf",
-    "nonce": "0480a93d2e9b094b89e08e01976089ac"
+    "first_generation": "2026-06-08",
+    "link": "sha256:520a2e081c2316305f5032b9aa7ff58f6fc7c4a8c461a77e9e1ca95b024d7fec",
+    "sealed_at": "2026-12-04T17:05:00Z",
+    "nonce": "29ff24d05475f34852892bd3a3b272aa"
   },
-  "record_hash": "sha256:dc4c0389541259b39cec4d31a0dc907b509b96fbcebe1cb6659a36368460b0fe",
+  "record_hash": "sha256:7d30fed7f6436e92c25603a7c3aabb0abc65e8db89aca380df4136d6b6592246",
   "state": [
     "provisional"
   ],

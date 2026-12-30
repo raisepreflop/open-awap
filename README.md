@@ -10,9 +10,9 @@ Author: **Rais Busom** · v2.0 (September 2026) · Spec license: CC BY 4.0 · Ex
 > [`legacy/SPEC-v1.0.md`](legacy/SPEC-v1.0.md) so that certificates already issued under it
 > remain readable.
 >
-> **Next version, open for comment:** [`SPEC-3.0.md`](SPEC-3.0.md) is a draft of AWAP 3.0: story bible and
-> work registered separately, three scores instead of HAS and MAS, and a date that anyone can check
-> without the issuer. v2.0 remains the stable version.
+> **Next version, open for comment:** [`SPEC-3.0.md`](SPEC-3.0.md) is a draft of AWAP 3.0: whoever
+> conceives the work is its author. It analyses the author's chats, drafts and versions, and applies a new
+> authorship table in which the story bible weighs most. v2.0 remains the stable version.
 
 ---
 
@@ -148,7 +148,7 @@ hedged; a single percentage of humanity; or a comparison of scores across quadra
 | [`examples/verify-offline.md`](examples/verify-offline.md) | Step-by-step offline verification |
 | [`examples/quadrants-light.svg`](examples/quadrants-light.svg) · [`dark`](examples/quadrants-dark.svg) | The quadrant plane, and [the script that draws it](examples/make-quadrants.py) |
 | [`SPEC-3.0.md`](SPEC-3.0.md) · [`español`](SPEC-3.0.es.md) | **Draft** of AWAP 3.0. Not stable. The English text prevails |
-| [`examples/score-vectors-3.0.json`](examples/score-vectors-3.0.json) | Draft 3.0: conformance cases for the three scores |
+| [`examples/score-vectors-3.0.json`](examples/score-vectors-3.0.json) | Draft 3.0: conformance cases for the score |
 | [`examples/registration-bible-3.0.json`](examples/registration-bible-3.0.json) · [`work`](examples/registration-work-3.0.json) | Draft 3.0: sample registrations of a bible and its work |
 | [`legacy/SPEC-v1.0.md`](legacy/SPEC-v1.0.md) | v1.0, superseded, kept for certificates issued under it |
 

@@ -2,410 +2,449 @@
 
 **Augmented Writing Audit Protocol** · Rais Busom · Diciembre de 2026 · CC BY 4.0
 
-> **Estado: borrador 1, abierto a comentarios.** Traducción de [`SPEC-3.0.md`](SPEC-3.0.md). Si hay
-> diferencias, vale el texto en inglés. [`SPEC.md`](SPEC.md) (AWAP 2.0) sigue siendo la versión estable.
-> Nada puede presentarse como «conforme con AWAP 3.0» hasta que este documento deje de ser un borrador.
-> Los pasajes legales recogen la lectura que hace el autor de fuentes públicas y no los ha revisado
-> un abogado ([§17](#17-puntos-abiertos)).
+> **Estado: borrador 2, abierto a comentarios.** Sustituye por completo al borrador 1. Traducción de
+> [`SPEC-3.0.md`](SPEC-3.0.md); si hay diferencias, vale el texto en inglés. [`SPEC.md`](SPEC.md) (AWAP 2.0) sigue
+> siendo la versión estable. Nada puede presentarse como «conforme con AWAP 3.0» hasta que este
+> documento deje de ser un borrador. Los pasajes legales recogen la lectura que hace el autor de
+> fuentes públicas y no los ha revisado un abogado ([§18](#18-puntos-abiertos)).
 
 DEBE, NO DEBE, DEBERÍA, NO DEBERÍA y PUEDE, en mayúsculas, equivalen a MUST, MUST NOT, SHOULD, SHOULD NOT y
 MAY de la RFC 2119. Las secciones marcadas como *informativas* no imponen requisitos. Los nombres de
 campos, valores y errores se dejan en inglés porque son los del protocolo.
 
-**Contenido:** [1 Propósito](#1-propósito-y-principios) · [2 Términos](#2-términos) ·
-[3 Momentos y registros](#3-tres-momentos-dos-registros) · [4 Eventos](#4-eventos-y-pruebas) ·
-[5 Origen](#5-origen-de-cada-unidad) · [6 Notas](#6-las-tres-notas) ·
-[7 Ficha del registro](#7-la-ficha-del-registro) · [8 Fecha](#8-prueba-independiente-de-la-fecha) ·
-[9 Estados](#9-estados-y-versiones) · [10 Certificado](#10-el-certificado) ·
-[11 Textos para la USCO](#11-textos-para-la-usco) · [12 Verificación](#12-verificación-sin-conexión-con-el-emisor) ·
-[13 Privacidad](#13-privacidad) · [14 Ataques](#14-superficie-de-ataque) ·
-[15 Conformidad](#15-conformidad) · [16 Migración](#16-migración-desde-la-20) ·
-[17 Puntos abiertos](#17-puntos-abiertos) · [18 Referencias](#18-referencias)
+**Contenido:** [1 Tesis](#1-tesis-y-principios) · [2 Términos](#2-términos) ·
+[3 Pruebas](#3-pruebas) · [4 Atribución](#4-de-quién-es-cada-cosa) ·
+[5 Tabla de autoría](#5-la-tabla-de-autoría) · [6 HAS](#6-la-nota-de-autoría-has) ·
+[7 Cobertura](#7-cobertura-y-posición) · [8 Informe](#8-el-informe-de-autoría) ·
+[9 Registro](#9-registro) · [10 Fecha](#10-prueba-independiente-de-la-fecha) ·
+[11 Estados](#11-estados-y-versiones) · [12 Usos](#12-para-qué-sirve-el-informe) ·
+[13 Verificación](#13-verificación) · [14 Privacidad](#14-privacidad) ·
+[15 Ataques](#15-superficie-de-ataque) · [16 Conformidad](#16-conformidad) ·
+[17 Migración](#17-migración-desde-la-20) · [18 Puntos abiertos](#18-puntos-abiertos) ·
+[19 Referencias](#19-referencias)
 
 ---
 
-## 1. Propósito y principios
+## 1. Tesis y principios
 
-AWAP 3.0 documenta obras escritas por una persona con ayuda de la IA: obras que ni son generadas por
-completo ni están libres de la intervención de una máquina. Registra quién aportó qué, en qué fase y
-desde cuándo puede confirmar un tercero que el fichero existía.
+**Quien concibe la obra es su autor.** El dueño intelectual de la biblia, es decir, de la premisa, los
+personajes, la trama y las escenas, es el autor de la obra híbrida, aunque una IA haya redactado parte de la
+prosa.
 
-La versión 2.0 medía una obra con una sola nota. Eso oculta una distinción que la edición y el cine han
-hecho siempre: concebir una historia, planificarla y escribir su prosa son aportaciones distintas, muchas
-veces de personas distintas. Alguien puede inventar cada personaje y cada escena y dejar que un modelo
-redacte; otra persona puede escribir cada palabra de una trama que propuso un modelo. Una sola
-cifra no los distingue.
+AWAP existe para defender al *escritor aumentado*: quien trabaja un libro con IA, no quien lo
+automatiza. Para eso necesita una política sobre qué cuenta como autoría y cuánto. Esa política es la
+tabla de autoría de [§5](#5-la-tabla-de-autoría). Es un estándar propio de AWAP. Las editoriales, las plataformas y
+las oficinas de registro pueden usar el informe, pero ninguna fija sus criterios.
 
-1. **Tres aportaciones, tres notas.** Concepción, dirección y redacción se puntúan por separado y nunca
-   se combinan.
-2. **Dos registros.** La biblia de la historia y la obra se registran por separado y se enlazan.
-3. **Observar, no deducir.** Lo que el registro no vio se muestra como sin registrar; no se adivina. Ningún
-   detector de texto de IA participa en los cálculos.
-4. **La incertidumbre se muestra como un intervalo,** sin resolverla a favor de nadie.
-5. **Declarado no es observado.** El autor puede afirmar lo que quiera; el certificado dice que lo afirmó
-   el autor.
-6. **La fecha no depende del emisor.** Cualquiera puede comprobarla si el emisor desaparece.
-7. **El texto se queda con el autor.** Por defecto, solo salen de su ordenador las huellas.
+La versión 1.0 ya afirmaba que la autoría es concebir la obra, no teclear las palabras. La 2.0 añadió la
+disciplina de observar en lugar de suponer. La 3.0 une las dos cosas y añade el análisis del rastro que
+deja trabajar con IA: chats, borradores y versiones.
 
-AWAP es la prueba de un proceso. No concede derechos ni sustituye al registro ante una oficina pública.
+1. **Análisis, no declaración.** El autor entrega el rastro. AWAP averigua quién aportó qué. La sola
+   palabra del autor no gana ni un punto.
+2. **Cada resultado cita su prueba.** Un resultado que no puede señalar un mensaje o un documento con fecha no
+   es un resultado.
+3. **AWAP certifica sobre lo que tiene,** y dice cuánto es.
+4. **Sin detector de texto de IA.** La autoría se lee en el proceso y nunca se adivina por el estilo del
+   texto.
+5. **Una nota baja DEBE ser posible.** Es lo que da valor a una alta.
+6. **Un hueco NO DEBE ayudar.** Lo que no se puede rastrear no gana nada.
+7. **Los pesos son una política,** así que se publican, llevan versión y están abiertos a la crítica.
 
 ## 2. Términos
 
 | Término | Significado |
 |---|---|
-| **Momento** | Una de las tres fases de la aportación: *concepción*, *dirección*, *redacción* |
-| **Biblia** | El documento que contiene la concepción y la dirección de una obra, con la escaleta completa y el guion de escenas |
-| **Obra** | El texto final |
-| **Guion de escenas** | La parte de la biblia con una ficha por escena |
-| **Ficha** | Entrada estructurada sobre un personaje, lugar, trama, tema o escena, formada por campos con nombre |
-| **Unidad** | Lo que se cuenta: una ficha en concepción y dirección, una palabra en redacción |
-| **Registro** | Constancia sellada de una versión de una biblia o de una obra |
-| **Observado** | Anotado mientras ocurría |
-| **Reconstruido** | Obtenido después a partir de versiones o historiales conservados |
-| **Recibido ya hecho** | Llegó completo; no se registró cómo se hizo |
-| **Sin registrar** | Está presente, pero el registro no muestra de dónde salió |
-| **Declarado** | Lo afirma el autor, sin una prueba que el registro pueda mostrar |
-| **Implementación** | Programa que registra, puntúa, sella o emite según esta especificación |
+| **Autor** | La persona, o las personas, que figuran en los créditos de la obra |
+| **Biblia** | Premisa y tema, personajes y mundo, trama y escaleta, guion de escenas, voz y estilo. Puede ser un documento, varios, o reconstruirse a partir de los chats |
+| **Rastro** | Cualquier material fechado del proceso: chat, borrador, nota, versión |
+| **Elemento** | Una unidad de la biblia: un personaje, un hecho de la trama, una escena, una regla del mundo |
+| **Faceta** | Un dato concreto de un elemento, como «es viuda» o «la carta es falsa» |
+| **Primera aparición** | El punto más antiguo del rastro en que puede leerse una faceta |
+| **Sin rastro** (`untraced`) | Está en la obra, pero no aparece antes en el rastro |
+| **Peritaje** (`audit`) | Análisis del rastro de un libro ya empezado o terminado |
+| **Taxímetro** (`meter`) | Registro del proceso desde el primer día |
+| **HAS** | Human Authorship Score, nota de autoría de 0 a 100 ([§6](#6-la-nota-de-autoría-has)) |
+| **Cobertura** | Cuánto del proceso muestran las pruebas ([§7](#7-cobertura-y-posición)) |
 
-## 3. Tres momentos, dos registros
+## 3. Pruebas
 
-### 3.1 Los momentos
+### 3.1 Dos vías
 
-| Momento | Qué abarca | Se registra en | Unidad |
-|---|---|---|---|
-| Concepción (`conception`) | Personajes, mundo, trama, tema | Biblia | Ficha |
-| Dirección (`direction`) | Escaleta completa y guion de escenas, con una ficha por escena | Biblia | Ficha |
-| Redacción (`writing`) | La prosa final | Obra | Palabra |
+| | Peritaje | Taxímetro |
+|---|---|---|
+| `mode` | `audit` | `meter` |
+| Empieza | Con el libro empezado o terminado | El primer día |
+| Recibe | Chats exportados, todas las versiones del manuscrito, la biblia, notas | La carpeta y el proyecto de chat que conecta el autor |
+| Hace | Reconstruye la cronología y busca las primeras apariciones | Anota lo que aparece y enseña la nota en marcha |
 
-Los momentos son conceptuales, no cronológicos. Se puede volver a un personaje mientras se escribe; ese
-cambio pertenece a la concepción y se anota allí.
+Las dos producen el mismo informe con la misma tabla. PUEDEN combinarse: un libro peritado hoy puede llevar
+el taxímetro desde ahora (`mode` = `both`).
 
-### 3.2 Los registros
+### 3.2 Qué entrega el autor
 
-1. Un registro DEBE tener como `type` `bible` (biblia) o `work` (obra). Cada uno DEBE tener su
-   identificador, huella del fichero, huella de la ficha, pruebas de fecha y declaración de uso de IA.
-2. Los créditos DEBEN nombrar personas, incluidos coautores y escritores contratados, con los momentos en
-   que participó cada una. La IA DEBE figurar como herramienta y NO DEBE figurar como autora.
-3. La biblia DEBERÍA sellarse antes de escribir la prosa. Si cambia después, el nuevo estado DEBE sellarse
-   como versión nueva y conservarse la anterior.
-4. Si la biblia se selló después de la primera generación de prosa con IA que conste, los certificados de
-   los dos registros DEBEN decirlo.
-5. La obra DEBERÍA sellarse cuando el texto sea definitivo.
-6. Una obra PUEDE registrarse sin biblia. Su certificado dirá entonces que la concepción y la dirección no se
-   registraron.
+Un peritaje DEBERÍA recibir todo lo disponible: exportaciones completas de los chats con cada IA, todos los
+ficheros del manuscrito, la biblia en todas sus versiones, notas, escaletas y mensajes fechados con
+editores o coaches. La implementación DEBE:
 
-Lo que se registra es el texto de la biblia, no las ideas que contiene.
+1. guardar el SHA-256 de cada fichero recibido antes de analizarlo;
+2. preguntar si faltan chats o versiones y anotar la respuesta;
+3. conservar intactos los ficheros originales y trabajar sobre copias;
+4. si el autor entrega solo una selección, anotarlo y decirlo en el informe.
 
-### 3.3 El enlace
+### 3.3 Fuerza de las pruebas
 
-Una obra con biblia registrada DEBE citar su `record_hash` y declarar una relación:
+| Grado | Prueba | ¿Puede fijar una primera aparición? |
+|---|---|---|
+| **A** | Anotada por un taxímetro mientras ocurría | Sí |
+| **B** | Exportación completa de la plataforma, con sus fechas | Sí |
+| **C** | Versiones fechadas de un documento, coherentes entre sí o con un chat | Sí |
+| **D** | Texto copiado, capturas, un fichero suelto, documentos sin fecha | Solo con apoyo de A, B o C |
 
-| `relation` | Cuándo se usa |
+El informe DEBE mostrar cuántos resultados se apoyan en cada grado.
+
+### 3.4 El taxímetro
+
+1. El autor DEBE conectarlo a sabiendas y elegir qué abarca: una carpeta, un proyecto de chat o los dos.
+2. DEBE anotar los mensajes del autor, las respuestas de la IA, los ficheros que aparecen o cambian y las
+   horas, en un historial que solo admite añadidos y en el que cada entrada lleva la huella de la anterior.
+3. DEBE poder verse en todo momento que está en marcha, y pausarse. Una pausa se anota como hueco.
+4. **Un conector solo no basta.** Por diseño, un servidor del Model Context Protocol no ve la conversación
+   entera [1]. Una implementación basada en MCP DEBE completar el registro vigilando la carpeta e
+   importando la exportación del chat, y DEBE cotejar las tres fuentes. Lo que el servidor no recibió NO
+   DEBE presentarse como registrado.
+5. La nota en marcha es provisional. DEBE recalcularse con todas las pruebas al emitir el informe.
+
+## 4. De quién es cada cosa
+
+### 4.1 Inventario
+
+El análisis empieza con la lista de lo que hay que atribuir:
+
+1. **La biblia.** Cada elemento de la premisa, los personajes, la trama y las escenas, dividido en facetas. Si no
+   hay biblia escrita, o si le falta algo que está en la obra, los elementos se sacan de la propia
+   obra. Un libro siempre tiene premisa, personajes, trama y escenas, así que esas cuatro listas NO
+   DEBEN estar vacías.
+2. **La voz y el estilo.** Las instrucciones que definen cómo debe sonar el texto, si las hay.
+3. **Las decisiones.** Cambios de trama, personaje, punto de vista, cronología o final hechos después de la
+   primera versión de la escaleta.
+4. **La prosa.** Cada pasaje del texto final.
+
+### 4.2 La regla de la primera aparición
+
+Para cada faceta, la implementación busca su primera aparición y aplica estas reglas por orden:
+
+| | Primera aparición | Se atribuye a |
+|---|---|---|
+| 1 | Un mensaje o documento escrito por el autor | Autor |
+| 2 | Una propuesta de una IA | IA, aunque el autor la acepte o la celebre |
+| 3 | Una pregunta del autor que ya contiene el dato | Autor |
+| 4 | Un texto largo que aparece de golpe, en un mensaje o un documento, sin rastro anterior | Sin rastro, hasta encontrar sus borradores o su fuente |
+| 5 | En ningún sitio | Sin rastro |
+
+Cuando el autor transforma una propuesta, las facetas que cambian son suyas y las que quedan son de la IA. Para
+eso se dividen los elementos en facetas: nadie tiene que juzgar «cuánto» cambió un personaje.
+
+Elegir una de varias propuestas no la convierte en obra del autor. La elección se reconoce en *Selección y
+descarte*.
+
+### 4.3 La prosa
+
+Cada pasaje del texto final tiene un origen:
+
+| Origen | Significado |
 |---|---|
-| `derives_from` (deriva de) | La obra desarrolla personajes, escenas o frases ya escritos en la biblia |
-| `related_to` (relacionada con) | La obra solo comparte ideas o tema con la biblia |
+| `author` | Aparece por primera vez en una versión o un mensaje del autor |
+| `generated` | Procede de un texto producido por una IA, lo haya revisado o no el autor |
+| `untraced` | Aparece en una versión sin rastro de cómo se hizo |
 
-La relación la declara el autor. La implementación DEBE mostrar, ficha a ficha, lo que encuentra de la
-biblia en la obra, para que la declaración pueda comprobarse. Esa comparación es privada salvo que
-el autor la publique.
+En cada pasaje generado, las palabras que sobreviven del original se miden con un método publicado. El que se
+propone es `lcs-word-1`: los dos textos se normalizan a Unicode NFC y a minúsculas y se dividen en palabras, y las
+palabras supervivientes son la longitud de su subsecuencia común más larga. Las palabras que coinciden por
+casualidad cuentan como supervivientes, así que el método se inclina en contra del autor.
 
-**El enlace no traslada la autoría.** Una implementación NO DEBE afirmar ni dar a entender que la obra
-hereda las notas de la biblia, su autoría humana o su protección. En el derecho de Estados Unidos, los derechos
-sobre una obra derivada alcanzan solo al material que aporta su autor y no afectan al material
-preexistente (17 U.S.C. § 103(b)) [1]. La Oficina del Copyright atiende a la expresión humana que se
-percibe en el resultado [7]. Una biblia enteramente humana muestra quién concibió la historia. No convierte
-en humana una prosa generada.
+### 4.4 El analizador
 
-## 4. Eventos y pruebas
+Una IA PUEDE ayudar a dividir los elementos, buscar primeras apariciones y clasificar mensajes. En ese caso:
 
-### 4.1 El historial
+1. cada atribución DEBE citar el fragmento literal, su fichero, su posición y su fecha;
+2. los fragmentos DEBEN comprobarse mecánicamente contra el fichero de origen, y DEBE rechazarse la
+   atribución cuyo fragmento no esté allí;
+3. el informe DEBE nombrar el analizador y su versión;
+4. la lista de atribuciones resultante DEBE guardarse y sellarse. La nota se calcula a partir de
+   esa lista con un programa determinista, nunca con un modelo;
+5. el autor DEBE poder discutir cualquier atribución **con pruebas**. Se anotan la discusión y su
+   resultado.
 
-Sigue vigente el historial de eventos de la [2.0, §2](SPEC.md): solo admite añadidos, anota la intención antes
-de la ejecución e indica el método de cada decisión. La 3.0 añade:
+## 5. La tabla de autoría
 
-| Evento | Se anota cuando | Contenido mínimo |
-|---|---|---|
-| `card.proposed` | Una persona o una IA propone contenido para una ficha | identificador de la ficha, campos, quién propone, huella del contenido, herramienta si la hay, huella de la instrucción si la hay |
-| `card.decided` | El autor acepta, edita o descarta una propuesta | identificador de la ficha, campos, decisión, método, huella del contenido resultante |
-| `registration.sealed` | Se sella un registro | identificador del registro, versión, `record_hash` |
-| `proof.received` | Llega o se completa una prueba de fecha | identificador del registro, tipo de prueba, huella de la prueba |
+Tabla de pesos `3.0-draft.2`:
 
-1. Un evento NO DEBE editarse ni borrarse. Una corrección es un evento nuevo que remite al anterior.
-2. Un cambio de trama hecho al escribir DEBE actualizar la ficha de la escena afectada, conservando la
-   versión anterior. Si no, el guion de escenas deja de describir el libro.
-3. Las propuestas descartadas DEBEN contarse y mostrarse. NO DEBEN cambiar ninguna nota.
+| Bloque | Variable | Clave | Qué se busca en el rastro | Peso |
+|---|---|---|---|---|
+| **Biblia: 55** | Premisa y tema | `premise` | Quién plantea la idea y el sentido de la obra | 12 |
+| | Personajes y mundo | `characters` | Quién crea rasgos, relaciones y reglas | 12 |
+| | Trama y escaleta | `plot` | Quién decide qué pasa y en qué orden | 14 |
+| | Guion de escenas | `scenes` | Quién fija qué ocurre en cada escena | 12 |
+| | Voz y estilo | `voice` | Quién define cómo debe sonar | 5 |
+| **Dirección: 25** | Decisiones narrativas | `decisions` | De quién parten los cambios de trama, personaje, punto de vista, cronología o final | 12 |
+| | Instrucciones con contenido | `instructions` | Encargos concretos, frente a «sigue» u «ok» | 5 |
+| | Selección y descarte | `selection` | Propuestas rechazadas o devueltas | 5 |
+| | Continuidad | `continuity` | Días distintos de trabajo | 3 |
+| **Prosa: 20** | Texto propio | `own_text` | Palabras que no salieron de una IA | 12 |
+| | Reescritura | `rewriting` | Cuánto cambió el autor del texto generado | 8 |
 
-### 4.2 Estado del registro de cada momento
+**Por qué 55.** Con este peso, la biblia decide. Quien es dueño de toda la biblia llega a 55 aunque no haga nada
+más. Quien no tiene parte en la biblia no puede pasar de 45, por mucha prosa que escriba. Nadie
+llega a la línea de 50 sin haber participado en la concepción de la obra, que es la tesis del
+protocolo.
 
-Cada momento tiene un `record_state`:
+**Por qué la dirección pesa más que la prosa.** Decidir qué hace el libro, y rechazar lo que no debe hacer, se
+parece más a concebir que a teclear.
 
-| Valor | Significado | ¿Tiene nota? |
-|---|---|---|
-| `observed` | Anotado mientras ocurría | Sí |
-| `reconstructed` | Rehecho a partir de versiones, borradores o historiales conservados | Sí, con la etiqueta de reconstruido |
-| `received_finished` | Llegó completo | No |
-| `none` | No hay registro | No |
+Una implementación DEBE publicar la tabla con cada informe e identificarla con `has_version`. NO DEBE
+cambiar los pesos dentro de un proyecto sin recalcular y decirlo. Las notas con distinto
+`has_version` no son comparables.
 
-Si un momento mezcla unidades observadas y reconstruidas, su `record_state` DEBE ser `reconstructed`.
+## 6. La nota de autoría (HAS)
 
-### 4.3 Material anterior al registro
+### 6.1 Valor de cada variable
 
-Lo escrito antes de empezar el registro queda fuera de la nota y se cuenta en `prior`. El certificado DEBE
-mostrar qué parte se observó (`observed_percent`). Una nota de 90 sobre el 10 % de un libro habla de ese 10 %.
+Cada variable toma un valor de 0 a 1:
 
-Si la obra entra como `partial_draft`, `manuscript` o `file`, siguen vigentes los deberes de la 2.0, §3.3: sellar los
-bytes del fichero de partida, guardar entero el análisis de procedencia y obtener una declaración de
-origen firmada, que el protocolo no verifica.
-
-## 5. Origen de cada unidad
-
-### 5.1 Campos de una ficha
-
-Cada campo relleno de una ficha tiene un solo origen:
-
-| `origin` | Cuándo se usa | Grupo |
-|---|---|---|
-| `author` | Lo escribió una persona que figura en los créditos | H |
-| `dictated` | La IA solo redactó lo que ya decía la instrucción del autor **y** la instrucción se conserva | H |
-| `ai` | El contenido lo propuso la IA, aunque el autor lo aceptara | A |
-| `unrecorded` | El registro no muestra de dónde salió | U |
-| `declared` | Solo lo respalda la afirmación del autor | U |
-
-1. Aceptar una propuesta no cambia su origen. Reescribirla sí, en los campos reescritos.
-2. Para `dictated`, la implementación DEBE conservar la instrucción en el ordenador del autor y anotar su
-   SHA-256 como `evidence`. Sin ella, el campo cuenta en el grupo U.
-3. La prueba de `dictated` es de contenido: ¿podía leerse en la instrucción el dato que figura en el campo?
-   «Que sea viuda y desconfíe de los médicos» respalda esos dos rasgos y nada más.
-4. Un campo vacío no cuenta. Una ficha sin campos rellenos tampoco.
-
-### 5.2 Palabras
-
-Cada palabra del texto observado pertenece a un grupo:
-
-| Grupo | Palabras |
+| Variable | Valor |
 |---|---|
-| **H** | Escritas por una persona que figura en los créditos |
-| **A** | Generadas por una IA y conservadas sin cambios |
-| **R** | En párrafos que mezclan texto generado y revisión del autor |
-| **U** | De origen sin registrar (por ejemplo, texto pegado) o solo declarado |
+| `premise`, `characters`, `plot`, `scenes`, `voice` | Media, entre los elementos de la lista, de (facetas del autor / todas las facetas). Todos los elementos pesan lo mismo |
+| `decisions` | Decisiones que parten del autor / todas las decisiones |
+| `instructions` | Instrucciones con contenido / todas las instrucciones para generar o revisar |
+| `selection` | Propuestas rechazadas o devueltas / todas las propuestas decididas |
+| `continuity` | mín(1, días distintos de trabajo / 7) |
+| `own_text` | Palabras de origen `author` / todas las palabras del texto final |
+| `rewriting` | (Palabras generadas − palabras supervivientes) / (palabras generadas + palabras sin rastro) |
 
-Dentro del grupo R, una fracción **s** de las palabras es lo que sobrevive del texto generado. Esas palabras cuentan
-como de la IA y las demás como del autor.
+Una instrucción tiene contenido si lleva al menos una faceta, una decisión o una corrección de la obra. «Escríbeme
+una novela de amor» no lo tiene; «debe encontrar la carta antes del entierro», sí.
 
-### 5.3 Cómo se mide lo que sobrevive
-
-Una implementación DEBE publicar el método con el que obtiene *s*, con un identificador de versión, e
-imprimir ese identificador en el certificado. El método base que se propone es `lcs-word-1`:
-
-1. Normalizar el párrafo generado y el final a Unicode NFC y a minúsculas.
-2. Dividir los dos en palabras. Una palabra es una secuencia máxima de letras, marcas y cifras; un
-   apóstrofo o un guion entre dos de ellas forma parte de la palabra.
-3. Calcular la subsecuencia común más larga *L* de las dos secuencias de palabras.
-4. Las palabras de la IA en el párrafo son |L|. Las del autor son las demás del párrafo final. Por tanto,
-   *s* = |L| / palabras del párrafo final.
-
-El método se inclina en contra del autor: las palabras corrientes que coinciden por casualidad cuentan como
-de la IA. No ve la paráfrasis: una frase rehecha con otras palabras y el mismo contenido cuenta como
-reescrita. Los dos límites DEBEN constar donde se publique el método.
-
-### 5.4 Aclarar un origen
-
-Una unidad del grupo U pasa a otro grupo solo si hay una prueba que lo respalde, como un borrador anterior,
-un mensaje con fecha o el historial de una conversación. La prueba DEBE citarse por su huella. La sola palabra del
-autor cambia la etiqueta a `declared` y deja la unidad en el grupo U.
-
-## 6. Las tres notas
-
-### 6.1 Fórmula
-
-Cada nota responde a una pregunta: de lo que se observó en este momento, ¿cuánto vino del autor?
+### 6.2 Cálculo
 
 ```
-                 H + R · (1 − s)
-nota  = 100 ·  ───────────────────
-                   H + A + R
+          Σ pesoᵥ · valorᵥ
+HAS =  ────────────────────── · 100        sobre las variables que se aplican
+              Σ pesoᵥ
 ```
 
-Si hay unidades de origen sin registrar, la nota es un intervalo. El mínimo las cuenta todas como de la IA y el
-máximo las cuenta todas como del autor:
+La misma fórmula, limitada a sus variables, da una cifra para cada bloque. **La cifra de la biblia DEBE mostrarse
+junto al HAS**, porque responde a la pregunta central: quién concibió la obra.
 
-```
-                 H + R · (1 − s)                      H + R · (1 − s) + U
-mín   = 100 ·  ───────────────────      máx = 100 ·  ─────────────────────
-                 H + A + R + U                          H + A + R + U
-```
+### 6.3 Datos que faltan
 
-Cuando U = 0, los dos coinciden. La parte de la IA es el complemento: `[100 − máx, 100 − mín]`.
+1. Lo que no tiene rastro sigue en el denominador y no gana nada.
+2. Si la IA participó de cualquier forma, `voice` y las cuatro variables de dirección se aplican siempre. Si no hay
+   datos de alguna, su valor es 0.
+3. Si no participó ninguna IA, se excluyen las variables que no tienen sentido y se normalizan los pesos de
+   las demás. `rewriting` se excluye cuando el rastro atribuye toda la prosa al autor. El informe DEBE
+   enumerar lo excluido.
+4. Si no se puede rastrear nada, o solo se entregó el fichero terminado, **no hay nota**.
 
-### 6.2 Concepción y dirección
-
-Para una ficha *i* con *hᵢ*, *aᵢ* y *uᵢ* campos rellenos en los grupos H, A y U, y *n* fichas contadas:
-
-```
-mín = 100 · (1/n) · Σ  hᵢ / (hᵢ + aᵢ + uᵢ)
-máx = 100 · (1/n) · Σ (hᵢ + uᵢ) / (hᵢ + aᵢ + uᵢ)
-```
-
-**Todas las fichas pesan lo mismo, tengan los campos que tengan.** Si no, una ficha larga sobre un personaje
-menor pesaría más que una corta sobre el final. Una ficha generada en parte ya es en sí un caso mixto,
-así que aquí no se usa *s*.
-
-### 6.3 Redacción
-
-La redacción se cuenta en palabras sobre todo el texto observado, de modo que los párrafos largos pesan
-más que los cortos. Antes se reparten las palabras de cada párrafo mixto entre el autor y la IA (§5.3).
+Las reglas 1 y 2 existen para que un hueco visible nunca suba el resultado. No detectan un chat retirado sin dejar
+hueco ([§15](#15-superficie-de-ataque)).
 
 ### 6.4 Aritmética
 
-1. Los cálculos DEBEN usar números racionales exactos o enteros hasta el redondeo final. Las sumas en coma
-   flotante dan resultados distintos en máquinas distintas.
-2. El resultado se redondea al entero más cercano, y las mitades hacia arriba.
-3. **0 y 100 se reservan para los valores exactos.** Cualquier otro resultado se limita al intervalo 1–99. Una
-   palabra generada entre cien mil da 99, no 100.
-4. El cálculo se identifica como `awap3-1`. Cualquier cambio, incluido el del redondeo, DEBE cambiar el
-   identificador.
+1. Los cálculos DEBEN usar fracciones exactas hasta el redondeo final: al entero más cercano, y las mitades hacia
+   arriba.
+2. 0 y 100 se reservan para los valores exactos. Cualquier otro resultado se limita a 1–99.
+3. El HAS DEBE mostrarse como un entero junto con su banda de 10, igual que en la 2.0.
 
-### 6.5 Entrada y salida
+### 6.5 Entrada y errores
 
-| Entrada, por momento | Tipo | Notas |
-|---|---|---|
-| `record_state` | §4.2 | Obligatorio |
-| `cards[]` | `{fields: [{origin, evidence?}]}` | Concepción y dirección |
-| `paragraphs[]` | `{author, ai, unrecorded, declared}` | Redacción. Número de palabras; 0 si falta |
-| `prior` | entero | Unidades que existían antes del registro |
-| `discarded` | entero | Propuestas descartadas |
-| `declared_figure` | `{figure, reason?}` | Cifra del propio autor, 0–100 |
+La entrada es el recuento que sale de la lista de atribuciones:
 
-| Salida, por momento | Notas |
-|---|---|
-| `status` | `scored` (calculada), `declared` (declarada) o `unscored` (sin nota) |
-| `label` | `observed`, `reconstructed`, `declared` o `no_evidence` |
-| `score` | `{min, max}` o `null` |
-| `ai` | `{min, max}` o `null` |
-| `declared_figure` | Tal como se introdujo; nunca se mezcla con `score` |
-| `units` | Recuentos que sostienen la nota (§6.7). No figuran en los casos de prueba |
-| `observed_percent`, `discarded`, `method` | Se muestran siempre |
-
-Algoritmo para un momento:
-
-```
-validar(entrada)                                 # §6.6
-si record_state es received_finished o none:
-    score = null
-si no, si no hay unidades contadas:
-    score = null
-si no:
-    (min, max) = fracciones exactas de §6.2 o §6.3
-    score = {redondear(min), redondear(max)}     # §6.4
-
-status = scored    si hay score
-         declared  si no hay score y hay declared_figure
-         unscored  en los demás casos
+```json
+{
+  "entry_point": "premise",
+  "bible": {
+    "premise": [{"author": 4, "ai": 0, "untraced": 0}],
+    "characters": [], "plot": [], "scenes": [], "voice": []
+  },
+  "direction": {
+    "decisions": {"author": 19, "ai": 1, "untraced": 0},
+    "instructions": {"substantive": 40, "empty": 10},
+    "selection": {"rejected": 5, "accepted": 5},
+    "days": 30
+  },
+  "prose": {
+    "author": 10000, "untraced": 0,
+    "generated": [{"words": 90000, "kept": 54000}]
+  }
+}
 ```
 
-### 6.6 Errores
-
-Una entrada no válida DEBE rechazarse, no arreglarse. En particular, una clave desconocida es un error. Así se evita
-que el resultado de un detector o una nota global entren en el cálculo por la puerta de atrás.
+Una entrada no válida DEBE rechazarse, no arreglarse:
 
 | Código | Causa |
 |---|---|
 | `not_an_object`, `not_a_list` | Estructura equivocada |
-| `unknown_key` | Cualquier clave que no esté en §6.5, incluidas `detector` y `global` |
-| `invalid_record_state`, `invalid_origin` | Valor que no está en su tabla |
-| `invalid_evidence` | No es `sha256:` seguido de 64 cifras hexadecimales en minúscula |
-| `invalid_count` | Negativo, con decimales, no numérico o mayor que 2⁵³ − 1 |
-| `units_without_record` | Fichas o párrafos en un momento que no se registró |
-| `invalid_figure`, `invalid_reason` | Cifra declarada fuera de 0–100, o motivo que no es texto |
-| `missing_reason` | Cifra declarada junto a una nota calculada, sin motivo |
+| `unknown_key` | Cualquier otra clave, incluidas `detector` o una nota declarada por el autor |
+| `missing_key` | Falta un bloque o una de las cuatro listas obligatorias |
+| `empty_inventory` | Lista sin elementos o elemento sin facetas |
+| `invalid_count` | Negativo, con decimales o mayor que 2⁵³ − 1, o más palabras supervivientes que palabras |
+| `invalid_entry_point` | Valor que no está en la tabla de §7.1 |
 
-### 6.7 Presentación
+### 6.6 Casos resueltos
 
-1. Junto a cada nota DEBEN mostrarse las unidades que la sostienen: cuántas fichas o palabras y cuántas en
-   cada grupo.
-2. Un intervalo DEBE mostrarse como intervalo, nunca como su punto medio.
-3. El autor PUEDE añadir una cifra distinta con un motivo. DEBEN mostrarse las dos, cada una con su etiqueta.
-4. **No hay nota global.** Una implementación NO DEBE calcularla, imprimirla ni sugerirla, ya sea como suma,
-   media, puesto, insignia o color.
-5. El resultado de un detector de texto de IA NO DEBE aparecer en un certificado ni alterar una nota.
-6. Una nota NO DEBE describirse como un porcentaje de humanidad ni como un umbral para tener derechos de autor.
-
-### 6.8 Ejemplos
-
-*Informativo.* Los casos en formato legible por máquina están en
+*Informativo.* Casos inventados. La entrada completa está en
 [`examples/score-vectors-3.0.json`](examples/score-vectors-3.0.json).
 
-| Caso | Cálculo | Resultado |
+| Caso | Biblia | Dirección | Prosa | HAS |
+|---|---|---|---|---|
+| Biblia propia, prosa de IA dirigida y reescrita en parte | 98 | 84 | 22 | **79** |
+| Biblia propia, prosa de IA casi sin tocar | 94 | 50 | 0 | **64** |
+| Biblia de la IA, prosa escrita por la persona | 19 | 70 | 100 | **43** |
+| Idea propia, biblia de la IA, prosa de la IA con retoques | 31 | 42 | 11 | **30** |
+| Todo automatizado | 2 | 2 | 0 | **2** |
+
+## 7. Cobertura y posición
+
+### 7.1 Cobertura
+
+La cobertura dice cuánto del proceso muestran las pruebas. Parte de la fase más temprana con pruebas de
+grado A, B o C:
+
+| `entry_point` | El rastro empieza cuando | Ancla |
 |---|---|---|
-| 60.000 palabras del autor, 25.000 de la IA y 15.000 mixtas con *s* = 0,4 | (60.000 + 15.000 × 0,6) / 100.000 | Redacción 69, IA 31 |
-| 90.000 palabras del autor y 10.000 pegadas, de origen desconocido | 90.000 / 100.000 a 100.000 / 100.000 | Redacción 90–100 |
-| Prosa generada por completo; todas las fichas de la biblia son del autor | Se puntúan aparte | Redacción 0, Concepción 100 |
-| Una ficha de escena con 5 campos del autor y 3 de la IA | 5 / 8 = 62,5 | Dirección 63 |
-| Biblia recibida ya hecha; el autor afirma 95 | No se calcula | Sin nota. Declarado: 95 |
-| 99.999 palabras del autor y 1 de la IA | 99,999, limitado a 99 | Redacción 99 |
+| `premise` | No existe ni una palabra de la obra | 100 |
+| `bible` | Hay una premisa o una sinopsis | 85 |
+| `outline` | Hay una estructura y nada de prosa | 75 |
+| `partial_draft` | Hay prosa incompleta | 50 |
+| `manuscript` | Hay un manuscrito completo | 20 |
+| `file` | Solo hay el fichero terminado | 0 |
 
-## 7. La ficha del registro
+```
+cobertura = ancla · parte rastreada
+```
 
-### 7.1 Campos
+La *parte rastreada* es la media de dos proporciones: las facetas de la biblia que tienen una primera aparición, con
+los pesos de §5, y las palabras del texto final cuyo origen se conoce.
 
-| Campo | Tipo | Obl. | Contenido |
-|---|---|---|---|
-| `spec` | texto | ✓ | `awap-3.0-draft.1` |
-| `id` | texto | ✓ | Identificador estable del registro |
-| `type` | texto | ✓ | `bible` o `work` |
-| `version` | entero | ✓ | Desde 1, creciente |
-| `previous` | huella o null | ✓ | `record_hash` de la versión sustituida |
-| `title` | texto | ✓ | Privado hasta que se publique (§13) |
-| `file_hash` | huella | ✓ | SHA-256 de los **bytes** del fichero sellado |
-| `record_started` | fecha y hora | ✓ | Cuándo empezó el registro |
-| `entry_point` | texto | ✓ | Como en la 2.0, §3.1, sin la cifra de cobertura |
-| `sealed_at` | fecha y hora | ✓ | Reloj del emisor. No es una prueba de fecha |
-| `credits[]` | objeto | ✓ | `{name, moments[], role}`; solo personas |
-| `tools[]` | objeto | ✓ | Sistemas de IA usados: `{name, moments[], use}`; vacío si no hay |
-| `scores` | objeto | ✓ | Salida de §6.5 para los momentos de este tipo |
-| `similarity_method` | texto o null | ✓ | §5.3; `null` en una biblia |
-| `first_generation` | fecha y hora o null | ✓ | Primera generación de prosa con IA que consta |
-| `link` | objeto o null | ✓ | `{relation, record_hash}`; `null` en una biblia |
-| `log_hash` | huella | ✓ | Último eslabón del historial al sellar |
-| `nonce` | texto | ✓ | Al menos 128 bits aleatorios, en hexadecimal |
+**Este es el cambio principal respecto a la 2.0.** Allí, un libro que entraba como manuscrito terminado se quedaba
+en 20 para siempre, porque nadie había visto su origen. Pero quien trabaja con IA deja en sus chats un registro
+fechado de todo el proceso. Si el rastro muestra cómo nació la premisa, la cobertura empieza en la
+premisa, aunque el peritaje se haga dos años después. El informe DEBE decir igualmente si cada
+parte se siguió con taxímetro o se peritó.
+
+### 7.2 Posición
+
+| | HAS de 50 o más | HAS por debajo de 50 |
+|---|---|---|
+| **Cobertura de 50 o más** | **Q1 · Autoría verificada** | **Q4 · Generación documentada** |
+| **Cobertura por debajo de 50** | **Q2 · Autoría con pruebas parciales** | **Q3 · Sin acreditar** |
+
+Sin nota, la posición es Q3. La cobertura y el HAS NO DEBEN sumarse ni promediarse: una dice cuánto se sabe y el
+otro, qué muestra. Las líneas de 50 no separan categorías naturales, así que el informe DEBE mostrar
+las cifras y no solo el cuadrante.
+
+## 8. El informe de autoría
+
+### 8.1 Contenido
+
+1. **Conclusión.** La frase de §8.2, el HAS con su banda, la cifra de la biblia, la cobertura y el cuadrante.
+2. **La biblia.** Elemento por elemento: quién lo creó, cuándo y el fragmento que lo muestra.
+3. **La dirección.** Las decisiones narrativas que dieron forma al libro, con fragmentos, y las propuestas
+   rechazadas.
+4. **La prosa.** Texto propio, generado y reescrito, por capítulos, para que se vea si la reescritura se
+   concentra al principio.
+5. **La tabla.** Cada variable con su valor, su peso y sus datos.
+6. **Las pruebas.** Qué se recibió, con sus huellas y grados, y qué sistemas de IA participaron.
+7. **Huecos y avisos.** Qué falta, qué no se pudo rastrear y qué resulta extraño.
+8. **Qué no acredita este informe.** El texto fijo de §8.3.
+
+El informe completo es del autor. El **certificado** es su resumen público: las secciones 1, 5 y 8, los créditos, las
+pruebas de fecha y la huella del informe.
+
+### 8.2 Conclusión
+
+| Posición | Frase |
+|---|---|
+| **Q1** | «Según la tabla de AWAP 3.0, la autoría intelectual de esta obra es de [nombre]. Las pruebas cubren [cobertura] sobre 100 del proceso y muestran una autoría humana de [HAS]: biblia [b], dirección [d], prosa [p].» |
+| **Q2** | «Las pruebas disponibles muestran una autoría de [nombre] de [HAS] según la tabla de AWAP 3.0. Solo cubren [cobertura] sobre 100 del proceso, y no se afirma nada sobre el resto.» |
+| **Q4** | «El proceso de esta obra está documentado. Según la tabla de AWAP 3.0 muestra una autoría humana de [HAS], por debajo del nivel en que AWAP reconoce la autoría intelectual.» |
+| **Q3** | «Las pruebas recibidas no permiten a AWAP acreditar la autoría de esta obra.» |
+
+La frase de Q1 NO DEBE usarse si la cifra de la biblia es menor de 50. En ese caso se usa la de Q4, con las cifras
+reales y sin su última cláusula.
+
+### 8.3 Texto fijo
+
+> Este informe analiza las pruebas que aportó el autor y aplica la tabla de autoría de AWAP 3.0. No
+> acredita que las pruebas estén completas, no contiene ningún detector de texto de IA, no concede
+> derechos de autor y no sustituye al registro ante una oficina pública.
+
+### 8.4 Prohibiciones
+
+Ni el informe ni su publicidad DEBEN decir «obra humana», «libre de IA» o «derechos de autor garantizados», presentar
+el HAS como un porcentaje del texto ni omitir la cobertura donde aparezca el HAS.
+
+## 9. Registro
+
+### 9.1 Dos registros
+
+La biblia y la obra PUEDEN registrarse por separado. Se RECOMIENDA registrar la biblia antes de escribir la
+prosa: fija la fecha de la concepción, que es lo que más pesa.
+
+| `type` | Lleva |
+|---|---|
+| `bible` | Solo la cifra de la biblia |
+| `work` | El informe completo y un enlace al registro de la biblia, si lo hay |
+
+Si la biblia se selló después de la primera generación de prosa, los dos certificados DEBEN decirlo. Los créditos
+DEBEN nombrar personas, con su parte. Una IA figura como herramienta, nunca como autora. El enlace expresa una
+relación y no traslada ninguna nota.
+
+### 9.2 Ficha
+
+| Campo | Contenido |
+|---|---|
+| `spec` | `awap-3.0-draft.2` |
+| `id`, `type`, `version`, `previous` | Identidad y cadena de versiones. `previous` es un `record_hash` o `null` |
+| `title` | Privado hasta que se publique |
+| `file_hash` | SHA-256 de los **bytes** del fichero sellado |
+| `mode`, `entry_point` | §3.1 y §7.1 |
+| `credits[]`, `tools[]` | Personas con su parte; sistemas de IA con su uso |
+| `evidence[]` | `{hash, kind, grade, from, to}` de cada cosa recibida |
+| `attributions_hash` | Huella de la lista sellada de atribuciones (§4.4) |
+| `analyser`, `similarity_method` | Nombre y versión de cada uno |
+| `result` | HAS, banda, bloques, cobertura, cuadrante, exclusiones, `has_version`. En una biblia, solo su cifra |
+| `first_generation` | Fecha de la primera generación de prosa, o `null` |
+| `link` | `record_hash` de la biblia, o `null` |
+| `sealed_at` | Reloj del emisor. No es una prueba de fecha |
+| `nonce` | Al menos 128 bits aleatorios, en hexadecimal |
 
 Las fechas siguen la RFC 3339 en UTC. Las huellas son `sha256:` seguido de 64 cifras hexadecimales en
-minúscula. Una biblia lleva `conception` y `direction`; una obra lleva `writing`.
-
-### 7.2 Huella de la ficha
+minúscula.
 
 ```
 record_hash = "sha256:" + hex( SHA-256( JCS( record ) ) )
 ```
 
-`JCS` es el esquema de canonicalización de JSON de la RFC 8785 [2], codificado en UTF-8. Fija el orden de las claves y
-la forma de los números y los textos, de modo que cualquier lenguaje obtiene los mismos bytes. La
-credencial de la 2.0 dependía del orden de claves de una función de JavaScript.
+`JCS` es el esquema de canonicalización de JSON de la RFC 8785 [2]. El estado, las pruebas de fecha y `record_hash` van
+fuera de la ficha, en un sobre, porque aparecen o cambian después de sellarla. El `nonce` impide que alguien
+confirme una sospecha sobre un título privado.
 
-La huella cubre todos los campos de §7.1. El estado, las pruebas de fecha y la propia huella van **fuera**
-de la ficha, en un sobre, porque aparecen o cambian después de sellarla:
-
-```json
-{ "record": { }, "record_hash": "sha256:…", "state": [ ], "date_proofs": [ ] }
-```
-
-El `nonce` impide que alguien confirme una sospecha sobre un título o un crédito privados recalculando la
-huella.
-
-Hay ejemplos completos con datos inventados: [biblia](examples/registration-bible-3.0.json) y
+Ejemplos con datos inventados: [biblia](examples/registration-bible-3.0.json) y
 [obra](examples/registration-work-3.0.json).
 
-## 8. Prueba independiente de la fecha
+## 10. Prueba independiente de la fecha
 
-### 8.1 Dos pruebas
+### 10.1 Dos pruebas
 
 El reloj del emisor no prueba nada ante un tercero. La 3.0 usa dos pruebas independientes sobre los mismos
 32 bytes, los de `record_hash`:
 
 | `type` | Mecanismo | Qué aporta | Límites |
 |---|---|---|---|
-| `eidas-qualified` | Sello de tiempo RFC 3161 [3] de un prestador cualificado de la lista de confianza de la UE | En la UE, presunción legal de que la fecha y la hora son exactas y los datos están íntegros (Reglamento 910/2014, art. 41.2) [4] | Depende de certificados que caducan |
-| `opentimestamps` | Camino de Merkle desde la huella hasta un bloque de Bitcoin [5] | Prueba de que la huella existía cuando se minó el bloque; no necesita que sobreviva ninguna empresa | Tarda horas; precisión de bloque, no de segundo; por sí solo no da presunción legal |
+| `eidas-qualified` | Sello de tiempo RFC 3161 [3] de un prestador cualificado de la lista de confianza de la UE | En la UE, presunción legal de que la fecha y la hora son exactas y los datos están íntegros (Reglamento 910/2014, art. 41.2) [3] | Depende de certificados que caducan |
+| `opentimestamps` | Camino de Merkle desde la huella hasta un bloque de Bitcoin [4] | Prueba de que la huella existía cuando se minó el bloque; no necesita que sobreviva ninguna empresa | Tarda horas; precisión de bloque, no de segundo; por sí solo no da presunción legal |
 
 1. Un registro DEBE tener al menos una prueba externa válida antes de llamarse definitivo. DEBERÍA tener
    las dos.
@@ -414,7 +453,7 @@ El reloj del emisor no prueba nada ante un tercero. La 3.0 usa dos pruebas indep
 4. El prestador DEBE poder sustituirse sin cambiar la ficha ni su huella.
 5. PUEDE añadirse el depósito en un servicio de terceros. NO DEBE ser obligatorio.
 
-### 8.2 Entrada en el sobre
+### 10.2 Entrada en el sobre
 
 ```json
 {
@@ -431,7 +470,7 @@ El reloj del emisor no prueba nada ante un tercero. La 3.0 usa dos pruebas indep
 `status` es `pending` (pendiente) o `confirmed` (confirmada). Una prueba de OpenTimestamps que ha aceptado un
 calendario pero que todavía no llega a la cabecera de un bloque está `pending`, y NO DEBE mostrarse como anclada.
 
-### 8.3 Validación
+### 10.3 Validación
 
 En un **sello de tiempo cualificado** se comprueba que la huella que contiene es igual a `record_hash`, que la
 firma es válida y que el prestador estaba cualificado para sellos de tiempo, según la lista de confianza de
@@ -441,17 +480,17 @@ En **OpenTimestamps** se aplican a `record_hash` las operaciones de la prueba y 
 es la raíz de Merkle de la cabecera del bloque de Bitcoin indicado, tomada de un nodo o de al menos dos
 fuentes independientes. La fecha es la de ese bloque.
 
-### 8.4 Conservación
+### 10.4 Conservación
 
 Un sello cualificado DEBERÍA renovarse antes de que su certificado o su algoritmo pierdan validez, sellando
 el sello anterior junto con sus datos de validación. El sello anterior DEBE conservarse.
 
-### 8.5 Qué prueba una fecha
+### 10.5 Qué prueba una fecha
 
 Prueba que la huella, y por tanto una ficha que nombra ese fichero exacto, existía **como muy tarde** en ese
 momento. No prueba cuándo se escribió el fichero, quién lo escribió ni que la ficha sea cierta.
 
-## 9. Estados y versiones
+## 11. Estados y versiones
 
 | Estado | Significado |
 |---|---|
@@ -466,223 +505,164 @@ certificado emitido no se modifica: un cambio produce una versión nueva que cit
 anterior. Los registros sustituidos y retirados DEBEN conservar su página y sus pruebas, porque borrarlos
 ocultaría que existieron.
 
-## 10. El certificado
+## 12. Para qué sirve el informe
 
-Un certificado cubre un registro y tiene estas secciones, en este orden:
+### 12.1 Editoriales
 
-1. **Identificación.** Título, tipo, versión, huellas, estado.
-2. **Créditos y herramientas.** Personas, con los momentos de cada una, y sistemas de IA con su uso.
-3. **Registro.** Fecha de inicio, punto de entrada y qué se observó, se reconstruyó o se recibió ya hecho.
-4. **Notas.** Concepción y dirección, o redacción, cada una con unidades, intervalo, etiqueta y método.
-5. **Declaraciones del autor.** Cifras, motivos y declaraciones de origen, con la etiqueta *Declarado*.
-6. **Enlace.** La biblia o la obra citada, la relación y el aviso de §3.2(4) cuando corresponda.
-7. **Pruebas de fecha.** Tipo, estado, fecha y dónde están los ficheros de prueba.
-8. **Qué no acredita este certificado.** El texto fijo siguiente.
+*Informativo.* Es el uso principal. El informe permite a una editorial ver quién concibió el libro, cómo se usó la IA
+y qué hay que declarar. Una implementación DEBERÍA ofrecer un resumen de una página con la conclusión, la
+biblia en cinco líneas, el uso de IA por capítulos y los huecos.
 
-La sección 8 DEBE llevar este texto en los certificados en español:
+### 12.2 Oficinas de registro y USCO
 
-> Este certificado acredita qué se registró, qué declaró el autor y en qué fecha existía el fichero. No
-> acredita que las declaraciones sean ciertas, no concede derechos de autor y no sustituye al registro
-> ante una oficina pública.
+AWAP y una oficina de derechos de autor responden a preguntas distintas. AWAP pregunta quién es el autor de la obra en
+su conjunto. La Oficina del Copyright de Estados Unidos (USCO) atiende a la expresión humana que se percibe en el
+resultado y no protege las ideas como tales [6]. **Un HAS alto respalda la posición del autor, pero no
+obliga a la Oficina**, y una implementación DEBE decirlo cuando ofrezca esta salida.
 
-Una sección sin datos DEBE seguir en su sitio y decirlo. Mientras el estado sea `provisional`, la sección 7 DEBE
-decir que todavía no hay ninguna prueba externa de la fecha, y al texto fijo DEBE precederle: *La fecha es la
-del emisor y no la ha confirmado un tercero.*
+1. El HAS, los bloques y el cuadrante NO DEBEN ponerse en una solicitud. La Oficina no usa ningún umbral
+   numérico.
+2. El informe PUEDE usarse para redactar un borrador que confirme el autor. Los textos van en inglés, porque la
+   solicitud se presenta en inglés:
 
-Siguen vigentes las prohibiciones de la 2.0, §7.5. En particular, ni el certificado ni su publicidad DEBEN decir
-«obra humana», «libre de IA» o «derechos de autor garantizados».
+   | Situación del texto | Author Created | Material Excluded |
+   |---|---|---|
+   | No queda texto de IA apreciable | Text | *(en blanco)* |
+   | Texto del autor, con texto de IA | Text; *revisions to AI-generated text*, si las hay | *Some text generated by artificial intelligence* |
+   | Prosa generada casi por completo | Solo una selección, coordinación o disposición creativa, si existe | *Text generated by artificial intelligence* |
+   | Parte del texto no puede aclararse | Sin texto automático. Decir con verdad que hay material generado por IA que no puede separarse del todo | |
 
-## 11. Textos para la USCO
+3. «Apreciable» es una valoración según el criterio *de minimis* de la Oficina [5] y NO DEBE decidirse a partir de una nota.
+4. La biblia, como texto propio del autor, puede registrarse aparte. Eso protege su texto y no sus
+   ideas.
+5. Una implementación NO DEBE presentar, firmar ni certificar en nombre del autor.
 
-Una implementación PUEDE preparar textos que ayuden al autor a rellenar una solicitud ante la Oficina del
-Copyright de Estados Unidos (USCO). La presenta el solicitante y responde de ella.
+## 13. Verificación
 
-### 11.1 Reglas
+**La ficha** puede comprobarla cualquiera, sin el emisor:
 
-1. **Ninguna nota en la solicitud.** La Oficina no usa un umbral numérico. Las notas NO DEBEN aparecer en el texto
-   propuesto para ningún campo.
-2. Una implementación NO DEBE presentar, firmar ni certificar en nombre del autor.
-3. Propone un caso con sus motivos. El autor lo confirma o lo cambia antes de que se genere ningún texto.
-4. Cada dato que se muestra al autor DEBE llevar una etiqueta: *Observado*, *Reconstruido*, *Declarado* o *Sin
-   prueba*. Lo marcado *Sin prueba* NO DEBE presentarse como de autoría humana.
-5. La biblia y la obra necesitan decisiones separadas, y solicitudes separadas si se presentan las dos.
+1. calcular el SHA-256 de los bytes del fichero y compararlo con `file_hash`;
+2. canonicalizar la ficha, calcular su huella y compararla con `record_hash`;
+3. validar cada prueba de fecha (§10).
 
-### 11.2 Elegir el caso
+**El análisis** puede comprobarlo quien el autor autorice:
 
-Las preguntas se hacen en este orden. La primera que decide cierra el proceso.
+4. comparar las huellas de las pruebas con `evidence[]`;
+5. comprobar que cada fragmento está en su fichero y en su fecha;
+6. recalcular el HAS a partir de la lista de atribuciones con la tabla publicada.
 
-| | Pregunta | Respuesta | Caso |
-|---|---|---|---|
-| a | ¿Queda una cantidad apreciable de texto generado por IA? | No | **E1.** Sin texto de IA apreciable |
-| b | ¿Hay partes cuyo origen el autor no puede aclarar? | Sí | **E2.** El autor no puede separarlas |
-| c | ¿Hay texto del autor, o cambios apreciables en el texto generado? | Sí | **E3.** Texto del autor con texto de IA, revisado o no |
-| | | No | **E4.** Prosa generada casi por completo |
+Un segundo perito puede discrepar de una atribución, pero DEBE poder ver exactamente cuál y por qué. Eso es
+lo que hace que la nota se pueda discutir, en vez de ser una cuestión de fe.
 
-«Apreciable» sigue el criterio *de minimis* de la Oficina [6]. Es una valoración y no un porcentaje, así que una
-implementación NO DEBE decidirlo a partir de una nota.
+## 14. Privacidad
 
-### 11.3 Texto propuesto
+Un peritaje necesita los chats del autor, que pueden contener mucho más que un libro.
 
-*Informativo.* Los nombres de los campos varían entre formularios. Los textos se dan en inglés porque la
-solicitud se presenta en inglés.
+1. El análisis DEBERÍA hacerse en el ordenador del autor. Si algo se envía a un servicio, la implementación DEBE
+   decir antes qué se envía, a quién, cuánto tiempo se guarda y si se usa para entrenar modelos, y DEBE
+   obtener su consentimiento.
+2. Antes del análisis, el autor DEBE poder dejar fuera los chats ajenos al libro. El informe dice que hubo una
+   selección, sin describir lo que se dejó fuera.
+3. Las pruebas NO DEBEN conservarse después de entregar el informe, salvo que el autor lo pida.
+4. Los datos personales de terceros NO DEBEN aparecer en el certificado público.
+5. La página pública muestra, por defecto, solo la huella, las pruebas de fecha, el tipo, la versión y el
+   estado. El título, los créditos y los resultados se publican solo con permiso del autor. Si se publica el
+   HAS, DEBEN acompañarlo la cifra de la biblia, la cobertura y `has_version`.
+6. Los prestadores de sellos y los registros públicos reciben solo una huella.
 
-| Caso | Author Created | Material Excluded | New Material Included |
-|---|---|---|---|
-| **E1** | Text | *(en blanco)* | *(en blanco)* |
-| **E2** | Sin texto automático. Decir con verdad que la obra contiene material generado por IA que el autor no puede separar del todo, y contar con que la Oficina escriba | | |
-| **E3** | Text; *revisions to AI-generated text*, si las hay | *Some text generated by artificial intelligence* | Lo mismo que en *Author Created* |
-| **E4** | Solo una selección, coordinación o disposición creativa, si existe | *Text generated by artificial intelligence* | Lo mismo que en *Author Created* |
+## 15. Superficie de ataque
 
-Si la biblia se registró antes en la Oficina y una parte apreciable reaparece en la obra, la solicitud de la
-obra también excluye el material ya registrado y cita su número. Esto se apoya en las reglas de la Oficina
-para limitar una solicitud. Aplicarlo a una biblia y su novela es la lectura de esta especificación y está pendiente de
-revisión legal.
-
-### 11.4 Declaración de apoyo
-
-DEBERÍA incluirse una declaración de una página, para que el autor la guarde y la envíe solo si la Oficina
-pregunta. Explica, momento a momento, qué hizo el autor, qué hizo la IA, qué se conservó y qué
-pruebas hay, con su etiqueta y su fecha. NO DEBE incluir instrucciones ni texto inédito salvo que el autor los añada.
-
-## 12. Verificación sin conexión con el emisor
-
-Hacen falta el sobre, el fichero sellado y los ficheros de prueba. No se necesita ninguna cuenta ni contacto con
-el emisor.
-
-1. Calcular el SHA-256 de los bytes del fichero y compararlo con `record.file_hash`.
-2. Canonicalizar `record` (§7.2), calcular el SHA-256 y compararlo con `record_hash`.
-3. Validar cada prueba de fecha contra `record_hash` (§8.3).
-4. Si hay `link`, repetir el paso 2 con el sobre de la biblia enlazada y comparar las huellas.
-5. Si hay `previous`, repetir el paso 2 con esa versión.
-6. Si se entregan los recuentos de unidades, recalcular las notas con el método indicado.
-
-| Resultado | Significado |
-|---|---|
-| Los pasos 1 a 3 se cumplen | Este fichero y esta ficha exactos existían en la fecha probada |
-| Falla el paso 1 | Es otro fichero, u otra versión. No prueba un fraude |
-| Falla el paso 2 | La ficha se alteró después de sellarla |
-| El paso 3 no tiene ninguna prueba confirmada | El registro es provisional |
-
-Comprobar una prueba de OpenTimestamps requiere las cabeceras de los bloques de Bitcoin, y comprobar un sello
-cualificado requiere la lista de confianza. Las dos cosas se obtienen sin el emisor y pueden guardarse para más
-adelante.
-
-## 13. Privacidad
-
-1. El manuscrito, la biblia, las fichas, las instrucciones y el historial DEBEN quedarse en el ordenador del
-   autor salvo que el autor los exporte.
-2. Una página pública muestra, por defecto, solo la huella de la ficha, las pruebas de fecha, el tipo, la
-   versión y el estado.
-3. El título, los créditos y cada nota se publican solo con permiso del autor, dado campo a campo.
-4. Si se publica una nota de un registro, DEBEN publicarse con ella su intervalo, sus unidades y su
-   etiqueta.
-5. El autor PUEDE mantener reservado el título hasta la publicación sin que afecte a la fecha.
-6. Los prestadores de sellos y los registros públicos reciben solo una huella. Una huella en Bitcoin no puede
-   borrarse, así que NO DEBE calcularse directamente a partir de datos personales; para eso está el `nonce` de
-   §7.1.
-
-## 14. Superficie de ataque
-
-*Informativo.* Un sistema que no publica sus límites no puede auditarse.
+*Informativo.* En ningún sistema de este tipo se puede descartar la falsificación. AWAP la hace laboriosa y dice dónde sigue
+siendo posible.
 
 | Ataque | Respuesta | ¿Se impide? |
 |---|---|---|
-| Pegar texto generado como propio | El texto pegado queda sin registrar y ensancha el intervalo; el mínimo no sube | Se ve, no se impide |
-| Teclear a mano un texto generado | No se distingue de escribir. El ritmo de tecleo no se usa como prueba | **No** |
-| Generar la biblia fuera y traerla | `received_finished`: sin nota, solo una declaración | Sí, en cuanto a la nota |
-| Sellar la biblia después de generar la novela | Aviso en los dos certificados, según los eventos anotados | Si la generación se registró |
-| Marcar como `dictated` contenido de la IA | Exige la huella de la instrucción conservada, que puede pedirse en una disputa | Se atenúa |
-| Partir o rellenar fichas para subir la media | Se muestra el número de fichas; todas pesan lo mismo, así que rellenar sigue siendo posible | **En parte** |
-| Cambiar sinónimos para bajar *s* | `lcs-word-1` los cuenta como cambios. El límite se publica | **No** |
-| Enseñar solo la mejor nota | §13(4) exige su intervalo, unidades y etiqueta | En parte |
-| Antedatar un registro | Las pruebas externas acotan la fecha | Sí, desde la prueba en adelante |
-| Reescribir el historial local antes de sellar | Solo se detecta frente a copias o huellas anteriores; sellar pronto reduce el margen | En parte |
-| El emisor desaparece o actúa mal | Las pruebas se verifican sin el emisor | Sí, en cuanto a fecha e integridad |
+| Borrar los chats donde la IA propuso la trama | Si se nota el hueco, esas facetas quedan sin rastro: no ganan nada y la cobertura baja. Si el autor conserva un documento fechado con esas ideas y no se nota el hueco, se le atribuirán | **En parte** |
+| Entregar una biblia fabricada como si fuera anterior | Un documento suelto es de grado D y necesita apoyo de chats o versiones | Se atenúa |
+| Editar la exportación de un chat | Se coteja con fechas, otros chats y versiones. Una edición cuidadosa puede pasar | **En parte** |
+| Preguntar a una IA en otra cuenta y teclear su idea como propia | Parece un mensaje del autor. Se le pregunta por otras cuentas | **No** |
+| Pegar texto de IA en un documento como propio | Un texto largo pegado sin rastro queda sin rastro | Se atenúa |
+| Teclear a mano un texto generado | Con taxímetro, se avisa del texto que aparece sin borradores ni correcciones | **En parte** |
+| Mandar muchas instrucciones vacías | Solo cuenta la proporción con contenido | Sí |
+| Rechazarlo todo para subir la selección | Pesa 5, y las propuestas se muestran | Se atenúa |
+| Rellenar la biblia con elementos triviales propios | El informe enumera cada elemento; todavía no hay defensa automática | **No** |
+| Elegir al perito que dé el mejor resultado | El analizador, la tabla y las atribuciones están a la vista de quien comprueba | En parte |
 
-## 15. Conformidad
+Una implementación DEBE publicar un aviso cuando encuentre saltos en las fechas, texto que aparece de golpe o
+chats y versiones que se contradicen. Un aviso no es una acusación y DEBE redactarse como un hecho.
+
+## 16. Conformidad
 
 Una implementación será **conforme con AWAP 3.0** si:
 
-1. cumple AWAP 2.0 salvo en lo que este documento sustituye ([§16](#16-migración-desde-la-20));
-2. registra la biblia y la obra por separado y las enlaza como en §3.3;
-3. anota los eventos de §4 sin permitir cambios y muestra las propuestas descartadas;
-4. asigna los orígenes como en §5 y publica su método de similitud;
-5. calcula las tres notas como en §6, supera todos los casos de
-   [`score-vectors-3.0.json`](examples/score-vectors-3.0.json) y no produce ninguna cifra global;
-6. sella las fichas como en §7 y obtiene al menos una prueba externa confirmada antes de llamar definitivo
-   a un registro;
-7. entrega al autor los ficheros de prueba y permite la verificación de §12;
-8. emite las secciones de §10 con el texto fijo;
-9. sigue §11 si ofrece textos para la USCO;
-10. sigue §13.
+1. reúne las pruebas como en §3 y anota sus huellas y grados antes de analizarlas;
+2. atribuye por primera aparición (§4), con un fragmento comprobado para cada resultado;
+3. usa la tabla de §5 y la publica con su identificador;
+4. calcula como en §6 y §7 y supera todos los casos de
+   [`score-vectors-3.0.json`](examples/score-vectors-3.0.json);
+5. emite el informe de §8 con su conclusión, su texto fijo y sus huecos;
+6. sella la ficha como en §9 y obtiene una prueba externa de fecha confirmada antes de llamarla definitiva;
+7. permite las comprobaciones de §13;
+8. respeta §14, y §12.2 si ofrece una salida para oficinas de registro.
 
-Comportamientos que hay que probar además de los casos de las notas:
+Un taxímetro cumple además §3.4. Una implementación PUEDE ofrecer solo el peritaje o solo el taxímetro, y DEBE decir
+cuál.
 
-| Prueba | Resultado esperado |
-|---|---|
-| Biblia sellada después de la primera generación de prosa con IA | Aviso en los dos certificados |
-| Cambiar un byte del fichero sellado | La verificación falla en el paso 1 |
-| Cambiar un campo de la ficha | La verificación falla en el paso 2 |
-| Los servidores del emisor están caídos | La fecha y la integridad se verifican igual |
-| Solo hay una prueba de OpenTimestamps pendiente | El estado sigue en `provisional` |
-| Se sella una versión nueva | La anterior pasa a `superseded` y se sigue verificando |
-
-## 16. Migración desde la 2.0
+## 17. Migración desde la 2.0
 
 | 2.0 | 3.0 |
 |---|---|
-| Historial, sellado, cadena de versiones, declaración de origen, verificación sin conexión | Se mantienen |
-| Prohibición de un porcentaje único de humanidad | Se mantiene |
-| Un registro por obra | Biblia y obra, enlazadas |
-| HAS y MAS | Los sustituyen tres notas |
-| Cifra de cobertura (0–100) | La sustituyen la fecha de inicio y el punto de entrada |
-| Cuadrantes Q1–Q4 | Desaparecen |
-| Bandas de 10 | Las sustituyen intervalos que salen de los datos |
-| `JSON.stringify` como forma canónica | RFC 8785 |
-| Anclaje en el registro público del emisor | Ya no basta; hace falta una prueba externa |
-| Texto fijo de la sección 7 | Lo sustituye el texto de §10 |
+| Dos ejes, cobertura y nota, que nunca se combinan | Se mantiene |
+| Cuadrantes | Se mantienen. Q2 cambia de nombre |
+| Pesos publicados y con versión | Se mantienen, con una tabla nueva |
+| Sin detector de texto de IA; una nota baja debe ser posible | Se mantiene |
+| HAS y MAS, la misma fórmula con dos nombres | Solo HAS; la cobertura que lo acompaña deja clara la diferencia |
+| El texto pesa 5 y los documentos previos 2, sobre 18 | La biblia pesa 55 sobre 100 |
+| Los documentos cuentan por existir | Se atribuye cada dato de la biblia |
+| Un manuscrito terminado se queda en cobertura 20 | Los chats y las versiones con fecha pueden subirla |
+| Sin generaciones no hay nota | Un proceso rastreado sin IA puede tenerla |
+| Anclaje en el registro del emisor | Hace falta una prueba externa de fecha |
 
-**Por qué cambian las notas.** El HAS sumaba siete señales con pesos fijados por criterio y mezclaba la planificación
-con la prosa. Con la prosa generada por completo, las demás señales todavía podían reunir 10 de los 18
-puntos, una nota de 56. En la 3.0 cada nota mide una sola cosa y no hay pesos que discutir.
+**Por qué cambia la tabla.** En la 2.0, quien escribe la prosa de una historia concebida por una IA podía sacar más nota que
+quien concibe una historia y dirige a una IA para que la escriba. En los casos inventados de §6.6, los pesos de la 2.0 dan
+unos 70 al primero y unos 57 al segundo. Eso contradice la tesis del protocolo. La tabla de la 3.0
+da 43 y 79.
 
-Los certificados emitidos con la 2.0 siguen siendo válidos como certificados 2.0. NO DEBEN recalcularse,
-cambiar de etiqueta ni compararse con notas de la 3.0.
+Los certificados emitidos con la 2.0 siguen siendo válidos como certificados 2.0. NO DEBEN compararse con notas de la
+3.0. Una obra puede volver a peritarse con la 3.0 si se conserva su rastro.
 
-## 17. Puntos abiertos
+## 18. Puntos abiertos
 
-Los comentarios son bienvenidos en las incidencias del repositorio.
+1. **Calibración.** La tabla solo se ha probado con casos inventados. Necesita libros reales, con sus
+   chats, antes de dejar de ser un borrador.
+2. **Acuerdo entre peritos.** Hay que medir si dos análisis independientes del mismo rastro llegan a
+   resultados parecidos y qué margen debería llevar el HAS.
+3. **Peso de cada elemento.** Todos pesan lo mismo, así que un personaje menor cuenta tanto como el
+   protagonista. Quizá haga falta distinguir entre elementos centrales y secundarios.
+4. **Formatos de exportación.** Cada plataforma tiene el suyo, y cambian sin aviso.
+5. **Umbral de continuidad.** Siete días es el valor provisional que ya usa la implementación de
+   referencia.
+6. **Varios autores.** Cómo repartir los créditos cuando la biblia y la prosa son de personas distintas.
+7. **Otros géneros.** La tabla se pensó para la novela.
+8. **Revisión legal** de §12.2 y del uso de chats que contienen datos de terceros.
 
-1. **Revisión legal.** La relación entre una biblia registrada y su novela, y los textos de §11, necesitan la
-   revisión de un abogado estadounidense de derechos de autor. No se han estudiado otras jurisdicciones.
-2. **Método de similitud.** `lcs-word-1` es una propuesta. Hay que probarlo con revisiones reales y en lenguas que no
-   separan las palabras con espacios.
-3. **Campos de las fichas.** Todavía no hay una lista común de campos por ficha. Hasta que la haya, las notas de
-   implementaciones distintas no son comparables en concepción y dirección.
-4. **Formato de la credencial.** La credencial JSON-LD de la 2.0, §8.4, debe adaptarse al sobre de §7.2.
-5. **Traducciones oficiales** del texto fijo, empezando por el español.
-6. **Otros géneros.** El modelo se pensó para la novela. La no ficción no tiene guion de escenas y necesita su
-   propia definición de dirección.
+## 19. Referencias
 
-## 18. Referencias
-
-1. [17 U.S.C. § 103](https://www.law.cornell.edu/uscode/text/17/103), *Subject matter of copyright:
-   Compilations and derivative works*.
+1. [Model Context Protocol, *Architecture*](https://modelcontextprotocol.io/specification/2026-07-28/architecture),
+   principios de diseño.
 2. [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785), *JSON Canonicalization Scheme (JCS)*.
-3. [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161), *Internet X.509 Public Key Infrastructure Time-Stamp
-   Protocol (TSP)*.
-4. [Reglamento (UE) n.º 910/2014](https://eur-lex.europa.eu/eli/reg/2014/910/oj) (eIDAS), artículos 41 y 42, con
-   sus modificaciones.
-5. [OpenTimestamps](https://opentimestamps.org/).
-6. U.S. Copyright Office, [*Copyright Registration Guidance: Works Containing Material Generated by
+3. [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161), *Time-Stamp Protocol (TSP)*, y [Reglamento (UE) n.º
+   910/2014](https://eur-lex.europa.eu/eli/reg/2014/910/oj) (eIDAS), artículos 41 y 42, con sus modificaciones.
+4. [OpenTimestamps](https://opentimestamps.org/).
+5. U.S. Copyright Office, [*Copyright Registration Guidance: Works Containing Material Generated by
    Artificial
    Intelligence*](https://www.federalregister.gov/documents/2023/03/16/2023-05321/copyright-registration-guidance-works-containing-material-generated-by-artificial-intelligence),
    88 Fed. Reg. 16190 (16 de marzo de 2023).
-7. U.S. Copyright Office, [*Copyright and Artificial Intelligence, Part 2:
+6. U.S. Copyright Office, [*Copyright and Artificial Intelligence, Part 2:
    Copyrightability*](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf)
    (enero de 2025).
 
 ---
 
 © 2026 Rais Busom · CC BY 4.0. Citar como: *Busom, R. — Open AWAP 3.0: Augmented Writing Audit Protocol,
-borrador 1 (2026).*
+borrador 2 (2026).*
