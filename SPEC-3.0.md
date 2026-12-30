@@ -640,8 +640,8 @@ Behaviour to be tested beyond the score vectors:
 | Fixed text of section 7 | Replaced by the text of §10 |
 
 **Why the scores change.** HAS weighed seven signals with weights set by policy, and mixed planning with
-prose. With wholly generated prose, the other signals could still reach 10 of the 18 points, a score of
-56. In 3.0 each score measures one thing, with
+prose. With wholly generated prose, the other signals could still reach 10 of the 18 points, a
+score of 56. In 3.0 each score measures one thing, with
 no weights to argue about.
 
 Certificates issued under 2.0 stay valid as 2.0 certificates. They MUST NOT be recalculated,
