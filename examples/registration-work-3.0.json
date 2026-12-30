@@ -1,0 +1,73 @@
+{
+  "record": {
+    "spec": "awap-3.0-draft.2",
+    "id": "example-work-0001",
+    "type": "work",
+    "version": 1,
+    "previous": null,
+    "title": "The Glass Orchard",
+    "file_hash": "sha256:ac8577fa9c4d688f2ddc998984a15e6f723a5828b35abe9aeacfcef768625034",
+    "mode": "audit",
+    "entry_point": "premise",
+    "credits": [
+      {
+        "name": "Ada Example",
+        "part": "bible, direction and rewriting"
+      }
+    ],
+    "tools": [
+      {
+        "name": "example-model",
+        "use": "drafted most of the prose"
+      }
+    ],
+    "evidence": [
+      {
+        "hash": "sha256:4c1c5119eb0f6e8544eb9a65505147faffde81ad88ce6aca01caa86d9ddd816d",
+        "kind": "chat_export",
+        "grade": "B",
+        "from": "2026-03-02",
+        "to": "2026-11-28"
+      },
+      {
+        "hash": "sha256:c5c8fcbf6d9460bd16fa15b0ebb1b3abf10143438999447857efd7017071534d",
+        "kind": "bible_versions",
+        "grade": "C",
+        "from": "2026-04-11",
+        "to": "2026-05-30"
+      },
+      {
+        "hash": "sha256:d1829078fe03f2ec5f692c7a217859409b6822240625c10282bb022888657148",
+        "kind": "manuscript_versions",
+        "grade": "C",
+        "from": "2026-06-08",
+        "to": "2026-12-02"
+      }
+    ],
+    "attributions_hash": "sha256:2ef873f6828ff0a10aa4c8298b02cbfffdc3ce6167fc0a4f6871b2da283fb90e",
+    "analyser": "example-analyser 0.1",
+    "similarity_method": "lcs-word-1",
+    "result": {
+      "has": 79,
+      "band": "70-79",
+      "blocks": {
+        "bible": 98,
+        "direction": 84,
+        "prose": 22
+      },
+      "coverage": 100,
+      "quadrant": "Q1",
+      "excluded": [],
+      "has_version": "3.0-draft.2"
+    },
+    "first_generation": "2026-06-08",
+    "link": "sha256:520a2e081c2316305f5032b9aa7ff58f6fc7c4a8c461a77e9e1ca95b024d7fec",
+    "sealed_at": "2026-12-04T17:05:00Z",
+    "nonce": "29ff24d05475f34852892bd3a3b272aa"
+  },
+  "record_hash": "sha256:7d30fed7f6436e92c25603a7c3aabb0abc65e8db89aca380df4136d6b6592246",
+  "state": [
+    "provisional"
+  ],
+  "date_proofs": []
+}
