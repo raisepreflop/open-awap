@@ -147,7 +147,7 @@ hedged; a single percentage of humanity; or a comparison of scores across quadra
 | [`examples/certificate.jsonld`](examples/certificate.jsonld) | A complete sample JSON-LD credential |
 | [`examples/verify-offline.md`](examples/verify-offline.md) | Step-by-step offline verification |
 | [`examples/quadrants-light.svg`](examples/quadrants-light.svg) · [`dark`](examples/quadrants-dark.svg) | The quadrant plane, and [the script that draws it](examples/make-quadrants.py) |
-| [`SPEC-3.0.md`](SPEC-3.0.md) | **Draft** of AWAP 3.0. Not stable |
+| [`SPEC-3.0.md`](SPEC-3.0.md) · [`español`](SPEC-3.0.es.md) | **Draft** of AWAP 3.0. Not stable. The English text prevails |
 | [`examples/score-vectors-3.0.json`](examples/score-vectors-3.0.json) | Draft 3.0: conformance cases for the three scores |
 | [`examples/registration-bible-3.0.json`](examples/registration-bible-3.0.json) · [`work`](examples/registration-work-3.0.json) | Draft 3.0: sample registrations of a bible and its work |
 | [`legacy/SPEC-v1.0.md`](legacy/SPEC-v1.0.md) | v1.0, superseded, kept for certificates issued under it |

@@ -2,7 +2,7 @@
 
 **Augmented Writing Audit Protocol** · Rais Busom · December 2026 · CC BY 4.0
 
-> **Status: draft 1, open for comment.** [`SPEC.md`](SPEC.md) (AWAP 2.0) remains the stable version.
+> **Status: draft 1, open for comment.** [Versión en español](SPEC-3.0.es.md). [`SPEC.md`](SPEC.md) (AWAP 2.0) remains the stable version.
 > Nothing may be described as "AWAP 3.0 conformant" until this document leaves draft. Legal
 > passages describe the author's reading of public sources and have not been reviewed by counsel
 > ([§17](#17-open-points)).
